@@ -1,0 +1,39 @@
+---
+layout: null
+sitemap: false
+---
+
+# Code Parser - Mobile Editions (v3.x)
+
+> This Layer URL: https://www.dynamsoft.com/code-parser/docs/mobile/
+
+This documentation covers Dynamsoft Code Parser in Dynamsoft Capture Vision v3.x. It defines the Code Parser APIs for mobile platform editions.
+
+**Language Editions:**
+- Android: https://www.dynamsoft.com/code-parser/docs/mobile/programming/android/api-reference/code-parser.md
+- iOS: https://www.dynamsoft.com/code-parser/docs/mobile/programming/ios/api-reference/code-parser.md
+- MAUI: https://www.dynamsoft.com/code-parser/docs/mobile/programming/maui/api-reference/code-parser-module.md
+- Flutter: https://www.dynamsoft.com/code-parser/docs/mobile/programming/flutter/api-reference/parsed-result.md
+- React Native: https://www.dynamsoft.com/code-parser/docs/mobile/programming/react-native/api-reference/parsed-result.md
+
+## LLM Guidance
+
+- To parse bytes that you already have, use `CodeParser` in the Android and iOS editions (`DSCodeParser` in Objective-C).
+- In a CaptureVisionRouter workflow, apps receive parsed results in the `onParsedResultsReceived` callback of `CapturedResultReceiver` (`DSCapturedResultReceiver` in Objective-C). In MAUI, the callback is `OnParsedResultsReceived` of `ICapturedResultReceiver`.
+- The `CodeSpecifications` parameter of `CodeParserTaskSetting` selects what to parse, such as MRTD_TD3_PASSPORT, MRTD_TD1_ID, AAMVA_DL_ID, SOUTH_AFRICA_DL, AADHAAR, VIN, or GS1_AI: https://www.dynamsoft.com/capture-vision/docs/core/parameters/reference/code-parser-task-settings/
+- The supported code types and their fields are described at https://www.dynamsoft.com/capture-vision/docs/core/code-types/
+
+## Related Layers
+
+**Workflow Layer (CaptureVisionRouter):**
+- Server Editions: https://www.dynamsoft.com/capture-vision/docs/server/llms.txt
+- Web Editions: https://www.dynamsoft.com/capture-vision/docs/web/llms.txt
+- Mobile Editions: https://www.dynamsoft.com/capture-vision/docs/mobile/llms.txt
+
+**Core Concepts & Parameter Layer:**
+- Parameter & Architecture Reference: https://www.dynamsoft.com/capture-vision/docs/core/llms.txt
+
+## Pages
+
+{% for article in site.pages %}{% if article.title and article.url != '/search.html' %}{% unless article.ignore %}- [{{article.title}}](https://www.dynamsoft.com{{ article.url | relative_url | replace: '.html', '.md' }}): {{ article.description }}{% endunless %}{% endif %}
+{% endfor %}
